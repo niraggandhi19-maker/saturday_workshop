@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Operating System for Senior Marketers — Saturday Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F4;
+    --warm-white: #FFFFFF;
+    --ink: #1A1714;
+    --ink-muted: #5C574F;
+    --ink-light: #9B958C;
+    --rule: #E8E3DB;
+    --rule-strong: #D4CEC4;
+    --s1: #3C3489;
+    --s1-bg: #EEEDFE;
+    --s1-mid: #534AB7;
+    --s2: #085041;
+    --s2-bg: #E1F5EE;
+    --s2-mid: #0F6E56;
+    --s3: #712B13;
+    --s3-bg: #FAECE7;
+    --s3-mid: #993C1D;
+    --s4: #633806;
+    --s4-bg: #FAEEDA;
+    --s4-mid: #854F0B;
+    --accent: #D85A30;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-note {
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+  }
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--warm-white);
+    background: var(--ink);
+    padding: 8px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* REDDIT BANNER */
+  .reddit-banner {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reddit-pill {
+    font-size: 11px;
+    font-weight: 500;
+    background: #FF4500;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .reddit-text {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .reddit-text strong { color: var(--ink); font-weight: 500; }
+
+  /* HERO */
+  .hero {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 40px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-headline em { font-style: italic; color: var(--accent); }
+  .hero-right { padding-bottom: 6px; }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .stat { background: var(--warm-white); padding: 16px 20px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--ink-light); }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--warm-white);
+    background: var(--accent);
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .hero-btn:hover { opacity: 0.88; }
+
+  /* PROMISE STRIP */
+  .promise-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .promise-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .promise-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .promise-sub { font-size: 12px; color: var(--ink-light); line-height: 1.5; }
+
+  /* SECTIONS */
+  .section-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+  }
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .who-card {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .who-card-title {
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .who-list { list-style: none; }
+  .who-list li {
+    font-size: 13px; color: var(--ink-muted);
+    line-height: 1.6; padding: 5px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .who-list li::before { content: '→'; color: var(--accent); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+
+  /* SATURDAYS */
+  .saturdays-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+  .sat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .sat-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .sat-top {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sat-spine {
+    padding: 28px 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    border-right: 1px solid var(--rule);
+  }
+  .sat-week { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+  .sat-badge {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 500;
+  }
+  .sat-tag { font-size: 9px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; padding: 0 10px; line-height: 1.4; }
+  .sat-head { padding: 28px 32px; }
+  .sat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--ink); line-height: 1.25;
+    margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+  .sat-hook { font-size: 14px; color: var(--ink-muted); line-height: 1.65; font-style: italic; }
+  .sat-body { padding: 0 28px 28px; }
+  .block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .block {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .block-time { font-size: 10px; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-light); margin-bottom: 6px; }
+  .block-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+  .block-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+  .sat-footer {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding-top: 18px; border-top: 1px solid var(--rule);
+  }
+  .footer-pill { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
+  .footer-text { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+  .thinking-strip {
+    border-left: 3px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+  }
+  .ts-title { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .ts-body { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+
+  .c1-badge { background: var(--s1-bg); color: var(--s1); }
+  .c1-tag   { color: var(--s1-mid); }
+  .c1-pill  { background: var(--s1-bg); color: var(--s1); }
+  .c1-strip { border-color: var(--s1-mid); background: var(--s1-bg); }
+  .c2-badge { background: var(--s2-bg); color: var(--s2); }
+  .c2-tag   { color: var(--s2-mid); }
+  .c2-pill  { background: var(--s2-bg); color: var(--s2); }
+  .c2-strip { border-color: var(--s2-mid); background: var(--s2-bg); }
+  .c3-badge { background: var(--s3-bg); color: var(--s3); }
+  .c3-tag   { color: var(--s3-mid); }
+  .c3-pill  { background: var(--s3-bg); color: var(--s3); }
+  .c3-strip { border-color: var(--s3-mid); background: var(--s3-bg); }
+  .c4-badge { background: var(--s4-bg); color: var(--s4); }
+  .c4-tag   { color: var(--s4-mid); }
+  .c4-pill  { background: var(--s4-bg); color: var(--s4); }
+  .c4-strip { border-color: var(--s4-mid); background: var(--s4-bg); }
+
+  /* OUTCOMES */
+  .outcomes-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 40px 80px;
+    border-top: 1px solid var(--rule);
+  }
+  .outcomes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .outcome-card {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .outcome-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 500;
+    color: var(--ink); line-height: 1; margin-bottom: 8px;
+  }
+  .outcome-label { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* FEEDBACK SECTION */
+  .feedback-section {
+    background: var(--warm-white);
+    border-top: 1px solid var(--rule);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .feedback-inner { max-width: 560px; margin: 0 auto; }
+  .feedback-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 500;
+    color: var(--ink); margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .feedback-sub { font-size: 14px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 28px; }
+  .feedback-questions {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .fq-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 14px; }
+  .fq-list { list-style: none; }
+  .fq-list li {
+    font-size: 13px; color: var(--ink-muted);
+    padding: 6px 0; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.5;
+  }
+  .fq-list li:last-child { border-bottom: none; }
+  .fq-list li::before { content: '?'; color: var(--accent); font-weight: 500; font-size: 13px; flex-shrink: 0; }
+  .feedback-note { font-size: 12px; color: var(--ink-light); font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 32px 40px;
+    text-align: center;
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 400;
+    margin-bottom: 6px; color: rgba(250,248,244,0.7);
+  }
+  .footer-sub { font-size: 12px; color: rgba(250,248,244,0.4); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 700px) {
+    .reddit-banner { padding: 12px 20px; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px 40px; }
+    .hero-headline { font-size: 30px; }
+    .promise-section { grid-template-columns: 1fr 1fr; padding: 36px 24px; }
+    .section-wrap { padding: 48px 24px; }
+    .who-grid { grid-template-columns: 1fr; }
+    .saturdays-section { padding: 48px 24px; }
+    .sat-top { grid-template-columns: 80px 1fr; }
+    .sat-head { padding: 20px; }
+    .sat-body { padding: 0 16px 20px; }
+    .block-grid { grid-template-columns: 1fr; }
+    .outcomes-grid { grid-template-columns: 1fr 1fr; }
+    .outcomes-section { padding: 48px 24px 64px; }
+    .feedback-section { padding: 40px 24px; }
+    nav { padding: 0 20px; }
+    .nav-note { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Saturday AI Workshop</div>
+  <div class="nav-right">
+    <span class="nav-note">Sharing for feedback — drop a comment</span>
+    <a href="#feedback" class="nav-cta">Give feedback ↓</a>
+  </div>
+</nav>
+
+<!-- REDDIT BANNER -->
+<div class="reddit-banner">
+  <span class="reddit-pill">Reddit draft</span>
+  <p class="reddit-text"><strong>Working on a Saturday workshop for senior marketers.</strong> Sharing this to get honest feedback — would you attend something like this? What's missing? What doesn't land? Drop your thoughts below.</p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Saturday Workshop Series · Mumbai</p>
+    <h1 class="hero-headline">The AI Operating System for <em>Senior Marketers</em></h1>
+  </div>
+  <div class="hero-right">
+    <p class="hero-desc">Four Saturdays. Every layer of Claude — Chat, Cowork, Skills, Connectors — mapped to the real decisions you make as a senior marketer. Leave with a working personal AI system, built on your own work, ready for Monday.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Saturday sessions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Seats maximum</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2.5h</div>
+        <div class="stat-label">Per session · 9–11:30am</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Lectures. Pure doing.</div>
+      </div>
+    </div>
+    <a href="#saturdays" class="hero-btn">See the full programme ↓</a>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="promise-section">
+  <div class="promise-item fade-in">
+    <div class="promise-icon">📖</div>
+    <div class="promise-title">Playbook every session</div>
+    <div class="promise-sub">One doc per Saturday. Take it home. Use it on Monday.</div>
+  </div>
+  <div class="promise-item fade-in">
+    <div class="promise-icon">⚡</div>
+    <div class="promise-title">Hands-on, always</div>
+    <div class="promise-sub">Every minute you're building with your real work.</div>
+  </div>
+  <div class="promise-item fade-in">
+    <div class="promise-icon">🎯</div>
+    <div class="promise-title">Two expert layers</div>
+    <div class="promise-sub">Tool mastery and marketing strategy — together.</div>
+  </div>
+  <div class="promise-item fade-in">
+    <div class="promise-icon">🔗</div>
+    <div class="promise-title">You build a system</div>
+    <div class="promise-sub">Not just a skill. A working AI operating system.</div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="section-wrap">
+  <p class="section-eyebrow">Who this is built for</p>
+  <div class="who-grid">
+    <div class="who-card fade-in">
+      <p class="who-card-title">You'll love this if you...</p>
+      <ul class="who-list">
+        <li>Lead a team or manage a P&L</li>
+        <li>Want AI to match how you actually think</li>
+        <li>Spend hours on briefs, reports, and decks</li>
+        <li>Are curious about AI and ready to go deep</li>
+        <li>Think in outcomes, not just outputs</li>
+      </ul>
+    </div>
+    <div class="who-card fade-in">
+      <p class="who-card-title">What makes this different</p>
+      <ul class="who-list">
+        <li>No slides. No lectures. Pure doing.</li>
+        <li>Every exercise uses your real work</li>
+        <li>Two expert layers — tool and strategy</li>
+        <li>You build a system, not just learn a feature</li>
+        <li>Small cohort means real conversations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SATURDAYS -->
+<section class="saturdays-section" id="saturdays">
+  <p class="section-eyebrow">The four Saturdays</p>
+
+  <!-- SAT 1 -->
+  <div class="sat-card fade-in">
+    <div class="sat-top">
+      <div class="sat-spine">
+        <span class="sat-week">Sat 1</span>
+        <div class="sat-badge c1-badge">1</div>
+        <span class="sat-tag c1-tag">Foundation &amp; power</span>
+      </div>
+      <div class="sat-head">
+        <h2 class="sat-title">Unlock Claude completely — and feel the difference in 2 hours</h2>
+        <p class="sat-hook">Most people use 10% of what Claude can do. By 11:30 you will have used all of it — and completed a real task faster than you thought possible.</p>
+      </div>
+    </div>
+    <div class="sat-body">
+      <div class="block-grid">
+        <div class="block">
+          <p class="block-time">0:00 – 0:35</p>
+          <p class="block-name">The briefing mindset</p>
+          <p class="block-desc">The shift from typing questions to briefing a brilliant colleague. Live rewrites of prompts the room brings in — and watching the output transform in real time.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">0:35 – 1:10</p>
+          <p class="block-name">Brand memory and Projects</p>
+          <p class="block-desc">Build a Claude Project that knows your brand, your tone, your competitors. Upload your own brand doc and test it live. Never start from zero again.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:10 – 1:50</p>
+          <p class="block-name">Chat, Cowork, Code — the full picture</p>
+          <p class="block-desc">The three modes of Claude most people don't know exist. Understand when to have a conversation vs. when to assign work — and see Cowork in action for the first time.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:50 – 2:30</p>
+          <p class="block-name">Your first win — live</p>
+          <p class="block-desc">Bring a task you did this week the slow way. Redo it with Claude in the room. The facilitator adds the judgment layer — what strategic decisions should always stay with you.</p>
+        </div>
+      </div>
+      <div class="sat-footer">
+        <span class="footer-pill c1-pill">Walk out with</span>
+        <p class="footer-text">A Claude project loaded with your brand context. A personal prompt kit built from your own work. One real task completed at a speed that surprises you.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thinking-strip c1-strip fade-in">
+    <p class="ts-title">Marketing thinking layer — Saturday 1</p>
+    <p class="ts-body">The marketing judgment frame: what is creative thinking, what is execution — and how freeing up execution gives you more space for the thinking that only you can do.</p>
+  </div>
+
+  <!-- SAT 2 -->
+  <div class="sat-card fade-in">
+    <div class="sat-top">
+      <div class="sat-spine">
+        <span class="sat-week">Sat 2</span>
+        <div class="sat-badge c2-badge">2</div>
+        <span class="sat-tag c2-tag">Daily marketing work</span>
+      </div>
+      <div class="sat-head">
+        <h2 class="sat-title">A full week of marketing work — completed in one morning</h2>
+        <p class="sat-hook">Content, competitive research, campaign briefs, performance reports. Four of your biggest weekly tasks, done live in 2.5 hours. Together.</p>
+      </div>
+    </div>
+    <div class="sat-body">
+      <div class="block-grid">
+        <div class="block">
+          <p class="block-time">0:00 – 0:35</p>
+          <p class="block-name">Content that sounds like you</p>
+          <p class="block-desc">Write across formats — LinkedIn, email, ad copy, briefs — with consistent voice. The repurposing move: one piece of thinking becomes five assets. The Marketing plugin, live.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">0:35 – 1:05</p>
+          <p class="block-name">Market and competitor intelligence</p>
+          <p class="block-desc">Map a competitor in 20 minutes. Extract the exact words your customers use from reviews. Build a brand brief from a single input — live, with a real brand the room picks.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:05 – 1:35</p>
+          <p class="block-name">Campaign briefs that get approved faster</p>
+          <p class="block-desc">Objective to messaging hierarchy to content calendar. The /campaign-plan command in action. Where your strategic instinct leads, and where Claude executes. Live brief review with the room.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:35 – 2:30</p>
+          <p class="block-name">Reports that tell a story</p>
+          <p class="block-desc">Upload a CSV. Watch Claude find the narrative. Write the performance report your MD actually reads — built from real numbers, in the room, in under 30 minutes.</p>
+        </div>
+      </div>
+      <div class="sat-footer">
+        <span class="footer-pill c2-pill">Walk out with</span>
+        <p class="footer-text">A complete campaign brief. A one-page competitive read. A performance report built from real data. All from your actual work — not textbook examples.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thinking-strip c2-strip fade-in">
+    <p class="ts-title">Marketing thinking layer — Saturday 2</p>
+    <p class="ts-body">What great marketing thinking looks like before Claude touches it. How to use Claude's output as a sparring partner — pushing back, stress-testing strategy, not just accepting the first answer.</p>
+  </div>
+
+  <!-- SAT 3 -->
+  <div class="sat-card fade-in">
+    <div class="sat-top">
+      <div class="sat-spine">
+        <span class="sat-week">Sat 3</span>
+        <div class="sat-badge c3-badge">3</div>
+        <span class="sat-tag c3-tag">Cowork + Skills</span>
+      </div>
+      <div class="sat-head">
+        <h2 class="sat-title">Stop copy-pasting. Start assigning. This is where it gets really powerful.</h2>
+        <p class="sat-hook">Cowork is Claude working directly on your files — reading, editing, producing real outputs. Skills make Claude consistent across every task, every week, automatically.</p>
+      </div>
+    </div>
+    <div class="sat-body">
+      <div class="block-grid">
+        <div class="block">
+          <p class="block-time">0:00 – 0:30</p>
+          <p class="block-name">Cowork — Claude as a working session</p>
+          <p class="block-desc">The shift from conversation to assignment. Claude reads your folders, edits documents, produces real file outputs. First Cowork task run live by everyone simultaneously.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">0:30 – 1:05</p>
+          <p class="block-name">Steering a session — the art of it</p>
+          <p class="block-desc">Brief folder → campaign deck, built by Claude while you guide it. What great steering looks like. Scheduled tasks — Claude running recurring work for you on autopilot.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:05 – 1:45</p>
+          <p class="block-name">Skills — make Claude remember how you work</p>
+          <p class="block-desc">A Skill is a reusable instruction set Claude applies automatically. Write your first Skill for your most common recurring task. See it trigger without you explaining it again.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:45 – 2:30</p>
+          <p class="block-name">Build your first Cowork + Skill system</p>
+          <p class="block-desc">Pick a task you do every week. Build the end-to-end version — Cowork workflow plus a Skill that runs it the same way every time. Peer review. Celebrate what everyone built.</p>
+        </div>
+      </div>
+      <div class="sat-footer">
+        <span class="footer-pill c3-pill">Walk out with</span>
+        <p class="footer-text">A live Cowork session on a real file. One scheduled task running on autopilot. A personal Skill that saves real time every single week — starting Monday.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thinking-strip c3-strip fade-in">
+    <p class="ts-title">Marketing thinking layer — Saturday 3</p>
+    <p class="ts-body">Delegation as a leadership advantage. The best marketers know exactly what to keep and what to hand off — to teams, agencies, and now to AI. This session makes that instinct explicit.</p>
+  </div>
+
+  <!-- SAT 4 -->
+  <div class="sat-card fade-in">
+    <div class="sat-top">
+      <div class="sat-spine">
+        <span class="sat-week">Sat 4</span>
+        <div class="sat-badge c4-badge">4</div>
+        <span class="sat-tag c4-tag">Connectors + your system</span>
+      </div>
+      <div class="sat-head">
+        <h2 class="sat-title">Your personal AI operating system — live, connected, and ready for Monday</h2>
+        <p class="sat-hook">Claude connected to Google Drive, Slack, Notion, Gmail. Your Skills library built. Your highest-friction workflow automated. Everything working together, today.</p>
+      </div>
+    </div>
+    <div class="sat-body">
+      <div class="block-grid">
+        <div class="block">
+          <p class="block-time">0:00 – 0:35</p>
+          <p class="block-name">Connectors — Claude inside your tools</p>
+          <p class="block-desc">What MCP means without the jargon. Claude reading from Drive, drafting in Slack, pulling calendar context for briefs. Live setup with real accounts. Watch it click into place.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">0:35 – 1:05</p>
+          <p class="block-name">Advanced Skills and team sharing</p>
+          <p class="block-desc">Build Skills for complex multi-step workflows. Share a Skill across a team so everyone briefs consistently, reports the same way, uses the same voice. One Skill, whole team aligned.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:05 – 1:55</p>
+          <p class="block-name">Open build — your complete workflow, live</p>
+          <p class="block-desc">Connector + Skill + Cowork, all at once, on your real highest-friction task. This is the proof-of-concept you take to your team on Monday.</p>
+        </div>
+        <div class="block">
+          <p class="block-time">1:55 – 2:30</p>
+          <p class="block-name">Showcase and what's next</p>
+          <p class="block-desc">Everyone shows what they built. The room pushes it further together. The 3-task challenge for the month ahead. Where Claude is going — and how to stay ahead of the curve.</p>
+        </div>
+      </div>
+      <div class="sat-footer">
+        <span class="footer-pill c4-pill">Walk out with</span>
+        <p class="footer-text">One live AI workflow connected to your real tools. A Skills library covering your top 3 recurring tasks. A 4-session playbook you can use to bring your own team up to speed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thinking-strip c4-strip fade-in">
+    <p class="ts-title">Marketing thinking layer — Saturday 4</p>
+    <p class="ts-body">The AI-enabled marketer as a force multiplier — thinking at a higher altitude, briefing smarter, hiring differently. What senior marketing leadership looks like when your execution layer is this powerful.</p>
+  </div>
+
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes-section">
+  <p class="section-eyebrow">What you leave with</p>
+  <div class="outcomes-grid">
+    <div class="outcome-card fade-in">
+      <div class="outcome-num">4</div>
+      <div class="outcome-label">Playbooks — one per session, reference-ready forever</div>
+    </div>
+    <div class="outcome-card fade-in">
+      <div class="outcome-num">1</div>
+      <div class="outcome-label">Complete AI workflow built around your real work</div>
+    </div>
+    <div class="outcome-card fade-in">
+      <div class="outcome-num">3+</div>
+      <div class="outcome-label">Personal Skills for your most common recurring tasks</div>
+    </div>
+    <div class="outcome-card fade-in">
+      <div class="outcome-num">2</div>
+      <div class="outcome-label">Expert perspectives — tool mastery and marketing strategy</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="feedback-section" id="feedback">
+  <div class="feedback-inner">
+    <h2 class="feedback-title">Would you show up for this?</h2>
+    <p class="feedback-sub">Designing this workshop and sharing here for honest feedback from people who've been in the room — either as a learner or a trainer. No sales pitch, just a gut check.</p>
+    <div class="feedback-questions">
+      <p class="fq-label">Specifically looking for input on</p>
+      <ul class="fq-list">
+        <li>Would a senior marketer actually give up a Saturday morning for this?</li>
+        <li>Is 4 weeks the right commitment, or would 2 concentrated sessions work better?</li>
+        <li>What's missing from the curriculum that you'd expect to see?</li>
+        <li>Does the "walk out with" framing feel credible or like marketing fluff?</li>
+        <li>What price point feels right for something like this in your market?</li>
+      </ul>
+    </div>
+    <p class="feedback-note">Based in Mumbai — but curious about whether this format would work in other markets too.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-title">Saturday AI Workshop — Senior Marketers</p>
+  <p class="footer-sub">Shared for community feedback · Mumbai · 2025</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 50);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
